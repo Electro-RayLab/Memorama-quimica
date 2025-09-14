@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Memorama — Tabla Periódica</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🧪 Memorama — Tabla Periódica</h1>
+    <nav class="hud">
+      <button id="btnStart" class="primary">Iniciar</button>
+      <button id="btnPause">Pausa</button>
+      <button id="btnNext">Siguiente</button>
+      <button id="btnRepeat">Repetir carta</button>
+      <button id="btnSkip">Saltar pregunta</button>
+      <button id="btnSpin">Ruleta</button>
+      <button id="btnMute" title="Silenciar">🔊</button>
+      <button id="btnSettings" title="Configurar">⚙️</button>
+      <button id="btnBank" title="Banco de elementos">💾</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <aside class="panel-left">
+      <div class="status">
+        <div>Estado: <span id="lblState">lobby</span></div>
+        <div>Ronda: <span id="lblRound">1</span></div>
+        <div>Tiempo: <span id="lblTimer">00</span>s</div>
+      </div>
+
+      <section class="scoreboard" id="scoreboard" aria-label="Marcador de equipos"></section>
+
+      <section class="narrator" id="narrator">
+        <img id="narratorAvatar" alt="Narrador" />
+        <p id="narratorLine">Bienvenido. ¡Listos para jugar!</p>
+      </section>
+    </aside>
+
+    <section class="stage" id="stage" aria-live="polite">
+      <div id="timerBar" class="timer-bar"><i></i></div>
+    </section>
+  </main>
+
+  <footer class="foot">Hecho para clase • Modo presentación • Atajos: <kbd>Espacio</kbd> Pausa, <kbd>N</kbd> Siguiente, <kbd>R</kbd> Repetir carta, <kbd>A–D</kbd> Opciones</footer>
+
+  <!-- Modales -->
+  <dialog id="dlgSettings" class="modal">
+    <form method="dialog">
+      <h3>⚙️ Configuración</h3>
+      <label>Maná inicial por equipo
+        <input type="number" id="inpMana" min="1" max="20" value="5">
+      </label>
+      <label>Renombrar equipos (uno por línea)
+        <textarea id="inpTeamNames" rows="6">Equipo 1
+Equipo 2
+Equipo 3
+Equipo 4
+Equipo 5</textarea>
+      </label>
+      <div class="row end">
+        <button value="cancel">Cancelar</button>
+        <button id="btnSaveSettings" value="default" class="primary">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgBank" class="modal wide">
+    <form method="dialog">
+      <h3>💾 Banco de elementos (importar / exportar)</h3>
+      <p><small>Pega aquí un JSON con el arreglo de elementos. Se validará antes de guardar.</small></p>
+      <textarea id="inpBank" rows="12" spellcheck="false"></textarea>
+      <div class="row space">
+        <div class="row">
+          <button id="btnExport">Exportar</button>
+          <button id="btnImport" class="primary">Importar</button>
+        </div>
+        <button value="cancel">Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./sfx.js" type="module"></script>
+  <script src="./vfx.js" type="module"></script>
+  <script src="./main.js" type="module"></script>
+</body>
+</html>

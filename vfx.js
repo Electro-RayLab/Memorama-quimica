@@ -1,0 +1,4 @@
+function stageEl(){ return document.getElementById('stage'); }
+function relXY(target){ const r=target.getBoundingClientRect(); const s=stageEl().getBoundingClientRect(); return { x:r.left-s.left+r.width/2, y:r.top-s.top+r.height/2 }; }
+export function sparkBurst(target,count=14){ const {x,y}=relXY(target); const stage=stageEl(); for(let i=0;i<count;i++){ const p=document.createElement('div'); p.className='spark'; p.style.left=x+'px'; p.style.top=y+'px'; p.style.setProperty('--dx',(Math.random()*120-60)+'px'); p.style.setProperty('--dy',(Math.random()*-120-20)+'px'); stage.appendChild(p); setTimeout(()=>p.remove(),700); } }
+export function smokePuff(target){ const {x,y}=relXY(target); const stage=stageEl(); const s=document.createElement('div'); s.className='smoke'; s.style.left=x+'px'; s.style.top=y+'px'; stage.appendChild(s); setTimeout(()=>s.remove(),900); }
